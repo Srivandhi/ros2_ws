@@ -1,0 +1,2 @@
+[console_scripts]
+square_node = my_first_pkg.square_node:main

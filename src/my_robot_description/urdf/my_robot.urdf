@@ -1,0 +1,73 @@
+<robot name="SR1">
+  <!-- Define all materials -->
+  <material name="WaistAppearance">
+    <color rgba="0.8 0.8 0.8 1.0"/>
+  </material>
+  <material name="Appearance1">
+    <color rgba="0.6 1.0 0.6 1.0"/>
+  </material>
+  <material name="Appearance2">
+    <color rgba="0.6 0.8 0.6 1.0"/>
+  </material>
+  <material name="Appearance3">
+    <color rgba="0.8 0.8 0.8 1.0"/>
+  </material>
+  <material name="Appearance4">
+    <color rgba="0.8 1.0 0.8 1.0"/>
+  </material>
+  <material name="Appearance5">
+    <color rgba="0.7 0.8 0.7 1.0"/>
+  </material>
+  <material name="Appearance6">
+    <color rgba="0.0 0.5 0.0 1.0"/>
+  </material>
+  <material name="Appearance7">
+    <color rgba="0.7 0.85 0.7 1.0"/>
+  </material>
+
+  <!-- root link -->
+  <link name="WAIST">
+    <inertial>
+      <mass value="27.0"/>
+      <origin xyz="0.0 0.0 0.0375"/>
+      <inertia ixx="1.0" ixy="0.0" ixz="0.0" iyy="1.0" iyz="0.0" izz="1.0"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <box size="0.08 0.08 0.08"/>
+      </geometry>
+      <material name="WaistAppearance"/>
+    </visual>
+    <visual>
+      <origin xyz="0.0 0.0 0.0955"/>
+      <geometry>
+        <box size="0.05 0.05 0.111"/>
+      </geometry>
+      <material name="WaistAppearance"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.08 0.08 0.08"/>
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.0 0.0 0.0955"/>
+      <geometry>
+        <box size="0.05 0.05 0.111"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Add fixed joint to world for simulation -->
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="WAIST"/>
+  </joint>
+
+  <link name="world" />
+
+  <!-- ... All other links and joints as in your original file ... -->
+
+  <!-- (Copy all other <joint> and <link> elements unchanged from your original URDF) -->
+
+</robot>
